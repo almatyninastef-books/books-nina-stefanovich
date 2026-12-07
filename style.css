@@ -1,0 +1,392 @@
+/* --- Подключение шрифтов (дублирующий импорт для надежности) --- */
+@import url('https://fonts.googleapis.com/css2?family=Marck+Script&family=Prata&display=swap');
+
+:root {
+    --bg-lavender: #E6E0F3;
+    --bg-lavender-deep: #D4C5E8;
+    --gold-dark: #8B7355;
+    --gold-bright: #D4AF37;
+    --gold-light: #F4E4BC;
+    --text-main: #5C4A3A;
+    --card-bg: rgba(255, 255, 255, 0.85); /* Чуть плотнее, чтобы текст читался лучше */
+    
+    /* Шрифты */
+    --font-calligraphy: 'Monotype Corsiva', cursive;
+    --font-body: 'Prata', 'Georgia', serif;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: #D8CCE8;
+    color: var(--text-main);
+    line-height: 1.6;
+    font-family: var(--font-body);
+    font-size: 18px;
+    position: relative;
+    min-height: 100vh;
+}
+
+/* --- Водяной знак (полупрозрачный слой) --- */
+body::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: url('images/watermark.jpg');
+    background-size: 500px;
+    background-repeat: repeat;
+    background-position: center;
+    opacity: 0.15; /* Прозрачность знака */
+    pointer-events: none;
+    z-index: -1;
+}
+
+/* --- Шапка главной страницы --- */
+.hero {
+    text-align: center;
+    padding: 80px 20px;
+    background: linear-gradient(135deg, var(--bg-lavender-deep) 0%, var(--bg-lavender) 100%);
+    border-bottom: 3px solid var(--gold-bright);
+    position: relative;
+}
+
+.hero h1 {
+    font-family: var(--font-calligraphy);
+    font-size: 4.5rem;
+    color: var(--gold-dark);
+    margin-bottom: 15px;
+    font-weight: normal;
+    text-shadow: 2px 2px 4px rgba(139, 115, 85, 0.3);
+    position: relative;
+    z-index: 1;
+}
+
+.subtitle {
+    font-family: var(--font-body);
+    font-size: 1.4rem;
+    color: var(--gold-dark);
+    font-style: italic;
+    position: relative;
+    z-index: 1;
+}
+
+/* --- Сетка разделов на главной --- */
+.sections-grid {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 60px 20px;
+    text-align: center;
+}
+
+.section-title {
+    font-family: var(--font-calligraphy);
+    font-size: 3.5rem;
+    color: var(--gold-dark);
+    margin-bottom: 50px;
+    font-weight: normal;
+    text-shadow: 1px 1px 2px rgba(139, 115, 85, 0.2);
+}
+
+.grid-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 40px;
+}
+
+.section-card {
+    background: var(--card-bg);
+    border: 2px solid var(--gold-bright);
+    border-radius: 15px;
+    padding: 30px;
+    text-decoration: none;
+    color: var(--text-main);
+    box-shadow: 0 8px 25px rgba(139, 115, 85, 0.15);
+    transition: all 0.4s ease;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    backdrop-filter: blur(10px);
+}
+
+.section-card:hover {
+    transform: translateY(-12px) scale(1.02);
+    box-shadow: 0 20px 40px rgba(139, 115, 85, 0.25);
+    border-color: var(--gold-dark);
+    background: rgba(255, 255, 255, 0.95);
+}
+
+.card-icon {
+    width: 160px;
+    height: 160px;
+    margin-bottom: 25px;
+    border-radius: 50%;
+    overflow: hidden;
+    box-shadow: 0 8px 20px rgba(139, 115, 85, 0.3);
+    border: 3px solid var(--gold-bright);
+}
+
+.card-icon img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.section-card h3 {
+    font-family: var(--font-calligraphy);
+    font-size: 2.2rem;
+    color: var(--gold-dark);
+    margin-bottom: 10px;
+    font-weight: normal;
+}
+
+.card-count {
+    font-family: var(--font-body);
+    font-size: 1rem;
+    color: var(--text-main);
+    font-style: italic;
+}
+
+/* --- Навигация "Назад" --- */
+.back-nav {
+    padding: 25px 40px;
+    background: var(--bg-lavender-deep);
+    border-bottom: 2px solid var(--gold-bright);
+}
+
+.back-nav a {
+    color: var(--gold-dark);
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 1.1rem;
+    transition: all 0.3s;
+    font-family: var(--font-body);
+}
+
+.back-nav a:hover {
+    color: var(--gold-bright);
+    text-shadow: 1px 1px 2px rgba(139, 115, 85, 0.3);
+}
+
+/* --- Страница раздела с книгами --- */
+.section-detail {
+    max-width: 1300px;
+    margin: 0 auto;
+    padding: 50px 20px;
+}
+
+.section-detail-title {
+    font-family: var(--font-calligraphy);
+    text-align: center;
+    font-size: 3.5rem;
+    color: var(--gold-dark);
+    margin-bottom: 60px;
+    font-weight: normal;
+    text-shadow: 2px 2px 4px rgba(139, 115, 85, 0.2);
+}
+
+.books-grid-detail {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 40px;
+}
+
+.book-card {
+    background: var(--card-bg);
+    border: 2px solid var(--gold-bright);
+    border-radius: 15px;
+    padding: 30px;
+    box-shadow: 0 8px 25px rgba(139, 115, 85, 0.15);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    transition: all 0.4s ease;
+    backdrop-filter: blur(10px);
+}
+
+.book-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 15px 35px rgba(139, 115, 85, 0.25);
+    border-color: var(--gold-dark);
+    background: rgba(255, 255, 255, 0.95);
+}
+
+.book-cover {
+    width: 200px;
+    height: 290px;
+    margin-bottom: 25px;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 10px 25px rgba(139, 115, 85, 0.3);
+    border: 3px solid var(--gold-bright);
+}
+
+.book-cover img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.book-card h3 {
+    font-family: var(--font-calligraphy);
+    font-size: 2.2rem;
+    color: var(--gold-dark);
+    margin-bottom: 15px;
+    font-weight: normal;
+    text-shadow: 1px 1px 2px rgba(139, 115, 85, 0.2);
+}
+
+.book-annotation {
+    font-family: var(--font-body);
+    font-size: 1.05rem;
+    color: var(--text-main);
+    margin-bottom: 25px;
+    text-align: justify;
+    flex-grow: 1;
+    line-height: 1.7;
+}
+
+/* --- Кнопка Ридеро --- */
+.ridero-btn {
+    display: inline-block;
+    padding: 14px 35px;
+    background: linear-gradient(135deg, var(--gold-bright) 0%, var(--gold-dark) 100%);
+    color: white;
+    text-decoration: none;
+    font-size: 1.05rem;
+    font-weight: bold;
+    border-radius: 50px;
+    transition: all 0.3s;
+    box-shadow: 0 5px 15px rgba(212, 175, 55, 0.4);
+    margin-top: auto;
+    font-family: var(--font-body);
+    letter-spacing: 1px;
+    border: 2px solid var(--gold-bright);
+}
+
+.ridero-btn:hover {
+    background: linear-gradient(135deg, var(--gold-light) 0%, var(--gold-bright) 100%);
+    transform: scale(1.05);
+    box-shadow: 0 8px 20px rgba(212, 175, 55, 0.5);
+}
+
+/* --- Подвал --- */
+footer {
+    text-align: center;
+    padding: 40px;
+    color: var(--gold-dark);
+    font-size: 1rem;
+    margin-top: 60px;
+    border-top: 2px solid var(--gold-bright);
+    background: var(--bg-lavender-deep);
+    font-family: var(--font-body);
+}
+
+/* --- Адаптивность --- */
+@media (max-width: 768px) {
+    .hero h1 { font-size: 3rem; }
+    .section-title, .section-detail-title { font-size: 2.5rem; }
+    .book-cover { width: 170px; height: 250px; }
+    .card-icon { width: 130px; height: 130px; }
+}
+/* --- Страница обратной связи --- */
+.contact-section {
+    max-width: 700px;
+    margin: 0 auto;
+    padding: 50px 20px;
+    text-align: center;
+}
+
+.contact-intro {
+    font-family: var(--font-body);
+    font-size: 1.15rem;
+    color: var(--text-main);
+    margin-bottom: 40px;
+    line-height: 1.7;
+    font-style: italic;
+}
+
+.contact-form {
+    background: var(--card-bg);
+    border: 2px solid var(--gold-bright);
+    border-radius: 15px;
+    padding: 40px;
+    box-shadow: 0 8px 25px rgba(139, 115, 85, 0.15);
+    backdrop-filter: blur(10px);
+    text-align: left;
+}
+
+.form-group {
+    margin-bottom: 25px;
+}
+
+.form-group label {
+    display: block;
+    font-family: var(--font-body);
+    color: var(--gold-dark);
+    margin-bottom: 10px;
+    font-size: 1.1rem;
+    font-weight: bold;
+}
+
+.form-group input,
+.form-group textarea {
+    width: 100%;
+    padding: 14px 18px;
+    border: 1px solid var(--gold-bright);
+    border-radius: 8px;
+    background: rgba(255, 255, 255, 0.6);
+    font-family: var(--font-body);
+    font-size: 1rem;
+    color: var(--text-main);
+    transition: all 0.3s ease;
+    resize: vertical; /* Позволяет растягивать текстовое поле по вертикали */
+}
+
+.form-group input::placeholder,
+.form-group textarea::placeholder {
+    color: #9a8c9e;
+    font-style: italic;
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+    outline: none;
+    border-color: var(--gold-dark);
+    background: rgba(255, 255, 255, 0.9);
+    box-shadow: 0 0 12px rgba(212, 175, 55, 0.25);
+}
+
+.contact-form .ridero-btn {
+    width: 100%;
+    cursor: pointer;
+    border: none;
+    margin-top: 10px;
+    font-size: 1.15rem;
+}
+
+/* Адаптивность формы для телефонов */
+@media (max-width: 768px) {
+    .contact-form {
+        padding: 25px;
+    }
+}
+.footer-link {
+    font-family: var(--font-calligraphy);
+    color: var(--gold-dark);
+    text-decoration: none;
+    font-size: 1.5rem;
+    transition: color 0.3s;
+}
+
+.footer-link:hover {
+    color: var(--gold-bright);
+    text-shadow: 1px 1px 2px rgba(139, 115, 85, 0.3);
+}

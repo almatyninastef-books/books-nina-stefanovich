@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Обратная связь — Нина Стефанович</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Marck+Script&family=Prata&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <nav class="back-nav">
+        <a href="index.html">← На главную</a>
+    </nav>
+
+    <main class="contact-section">
+        <h1 class="section-detail-title">Связаться со мной</h1>
+        <p class="contact-intro">
+            Буду рада вашим отзывам о книгах, предложениям о сотрудничестве или просто теплым словам. 
+            Заполните форму ниже, и я отвечу вам на указанный email.
+        </p>
+
+        <!-- ВАЖНО: Замените ВАШ_EMAIL@example.com на вашу реальную почту -->
+        <form action="https://formsubmit.co/almatyninastef@gmail.com" method="POST" class="contact-form">
+            
+            <!-- Защита от спама (скрытое поле) -->
+            <input type="text" name="_honey" style="display:none">
+            <!-- Отключаем капчу, чтобы не пугать читателей -->
+            <input type="hidden" name="_captcha" value="false">
+            <!-- Текст кнопки после успешной отправки -->
+
+
+            <div class="form-group">
+                <label for="name">Ваше имя</label>
+                <input type="text" id="name" name="name" placeholder="Как к вам обращаться?" required>
+            </div>
+
+            <div class="form-group">
+                <label for="email">Ваш Email</label>
+                <input type="email" id="email" name="email" placeholder="Куда мне ответить?" required>
+            </div>
+
+            <div class="form-group">
+                <label for="message">Сообщение</label>
+                <textarea id="message" name="message" rows="5" placeholder="Текст вашего сообщения..." required></textarea>
+            </div>
+
+            <button type="submit" class="ridero-btn">Отправить письмо</button>
+        </form>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Нина Стефанович.</p>
+    </footer>
+
+</body>
+</html>
