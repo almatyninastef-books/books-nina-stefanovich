@@ -19,38 +19,21 @@
 
     <main class="contact-section">
         <h1 class="section-detail-title">Связаться со мной</h1>
-        <p class="contact-intro">
-            Буду рада вашим отзывам о книгах, предложениям о сотрудничестве или просто теплым словам. 
-            Заполните форму ниже, и я отвечу вам на указанный email.
-        </p>
-
-        <!-- ВАЖНО: Замените ВАШ_EMAIL@example.com на вашу реальную почту -->
-        <form action="https://formsubmit.co/almatyninastef@gmail.com" method="POST" class="contact-form">
+        
+        <div class="contact-methods">
+            <p class="contact-text">
+                Буду рада вашим отзывам о книгах, предложениям о сотрудничестве или просто тёплым словам. 
+                Напишите мне на электронную почту, и я обязательно отвечу вам в течение нескольких дней.
+            </p>
             
-            <!-- Защита от спама (скрытое поле) -->
-            <input type="text" name="_honey" style="display:none">
-            <!-- Отключаем капчу, чтобы не пугать читателей -->
-            <input type="hidden" name="_captcha" value="false">
-            <!-- Текст кнопки после успешной отправки -->
-
-
-            <div class="form-group">
-                <label for="name">Ваше имя</label>
-                <input type="text" id="name" name="name" placeholder="Как к вам обращаться?" required>
-            </div>
-
-            <div class="form-group">
-                <label for="email">Ваш Email</label>
-                <input type="email" id="email" name="email" placeholder="Куда мне ответить?" required>
-            </div>
-
-            <div class="form-group">
-                <label for="message">Сообщение</label>
-                <textarea id="message" name="message" rows="5" placeholder="Текст вашего сообщения..." required></textarea>
-            </div>
-
-            <button type="submit" class="ridero-btn">Отправить письмо</button>
-        </form>
+            <a href="mailto:almatyninastef@gmail.com?subject=Сообщение с сайта&body=Здравствуйте, Нина Стефанович!" class="ridero-btn email-btn">
+                ✉ Написать на почту
+            </a>
+            
+            <p class="contact-email">
+                или напрямую: <a href="mailto:almatyninastef@gmail.com" class="email-link">almatyninastef@gmail.com</a>
+            </p>
+        </div>
     </main>
 
     <footer>
